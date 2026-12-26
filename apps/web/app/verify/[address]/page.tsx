@@ -12,6 +12,8 @@ import {
 } from '../../../lib/verify/load-verdict';
 import { ReasonList } from './_components/reason-list';
 import { SelfCheck } from './_components/self-check';
+import { SignatureList } from './_components/signature-list';
+import { VerdictAnnouncer } from './_components/verdict-announcer';
 
 export const dynamic = 'force-dynamic';
 
@@ -82,6 +84,7 @@ export default async function VerifyVerdictPage(props: { params: Promise<{ addre
             {model.network ? ` · ${model.network}` : ''}
           </p>
           <h1 className="text-3xl font-semibold tracking-tight">{model.headline}</h1>
+          <VerdictAnnouncer headline={model.headline} />
           <p className="text-base text-[#c8c2b9]">{model.explanation}</p>
           <p className="text-sm text-[#a69f95]">{model.disclaimer}</p>
           <div
@@ -99,7 +102,18 @@ export default async function VerifyVerdictPage(props: { params: Promise<{ addre
             </div>
           ) : null}
           {isContract ? <section data-slot="deployer-card" /> : null}
-          <section data-slot="signatures-list" />
+          {verification?.ok && verification.data.registry ? (
+            <section data-slot="signatures-list" aria-labelledby="signatures-heading">
+              <h2
+                id="signatures-heading"
+                className="mb-4 text-xs uppercase tracking-widest text-[#a69f95]"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                Who signed this
+              </h2>
+              <SignatureList payload={verification.data} />
+            </section>
+          ) : null}
           {verification ? <ReasonList data={verification.data} /> : null}
           <SelfCheck steps={steps} />
         </div>
