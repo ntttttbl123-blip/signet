@@ -186,11 +186,21 @@ export default async function UpgradeReportPage(props: {
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-[#1f1d19] bg-[#0e0d0b] font-mono text-xs uppercase tracking-wider text-[#8a8779]">
                   <tr>
-                    <th scope="col" className="px-4 py-3">Call</th>
-                    <th scope="col" className="px-4 py-3">Function</th>
-                    <th scope="col" className="px-4 py-3">Result</th>
-                    <th scope="col" className="px-4 py-3">Fidelity</th>
-                    <th scope="col" className="px-4 py-3">Transaction</th>
+                    <th scope="col" className="px-4 py-3">
+                      Call
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Function
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Result
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Fidelity
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Transaction
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#1f1d19]">
@@ -235,7 +245,8 @@ export default async function UpgradeReportPage(props: {
           </section>
 
           <footer className="border-t border-[#1f1d19] pt-6 text-sm text-[#c8c2b9]">
-            Replay it yourself: <code className="font-mono text-[#f5f2ed]">signet sandbox replay repro.json</code>
+            Replay it yourself:{' '}
+            <code className="font-mono text-[#f5f2ed]">signet sandbox replay repro.json</code>
           </footer>
         </div>
       </main>

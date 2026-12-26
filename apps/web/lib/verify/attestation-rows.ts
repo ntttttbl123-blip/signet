@@ -156,7 +156,9 @@ export function buildSignatureRows(payload: VerifySignaturePayload): SignatureRo
   return payload.attestations
     .filter((item) => item.signed)
     .slice()
-    .sort((a, b) => methodRank(a.method) - methodRank(b.method) || (b.ledger ?? 0) - (a.ledger ?? 0))
+    .sort(
+      (a, b) => methodRank(a.method) - methodRank(b.method) || (b.ledger ?? 0) - (a.ledger ?? 0),
+    )
     .map((item) => ({
       key: `${item.verifier.address}:${item.method}:${item.ledger}`,
       verifier: {

@@ -5,11 +5,7 @@ import { SiteNav } from '../../p/[handle]/_components/site-nav';
 import { buildSelfCheck } from '../../../lib/verify/self-check';
 import { loadCardInput } from '../../../lib/verify/card-data';
 import { verifyPageMetadata } from '../../../lib/verify/card-text';
-import {
-  CONTRACT_ID_RE,
-  loadVerdictData,
-  WASM_HASH_RE,
-} from '../../../lib/verify/load-verdict';
+import { CONTRACT_ID_RE, loadVerdictData, WASM_HASH_RE } from '../../../lib/verify/load-verdict';
 import { ReasonList } from './_components/reason-list';
 import { SelfCheck } from './_components/self-check';
 import { SignatureList } from './_components/signature-list';
